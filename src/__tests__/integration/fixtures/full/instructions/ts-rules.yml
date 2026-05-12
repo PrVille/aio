@@ -1,0 +1,17 @@
+kind: instruction
+id: ts-rules
+scope: path
+applyTo:
+  - "**/*.ts"
+  - "**/*.tsx"
+content: Use strict TypeScript.
+targets:
+  claude:
+    model: sonnet
+    allowedTools:
+      - Read
+      - Grep
+    hooks:
+      - ./check-types.sh
+  copilot:
+    excludeAgent: code-review

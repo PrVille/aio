@@ -1,0 +1,19 @@
+kind: agent
+id: code-reviewer
+description: Reviews pull requests for correctness and style.
+content: |
+  You are a thorough code reviewer. For each file changed:
+  - Check for logic errors and edge cases.
+  - Flag security issues.
+  - Note any missing tests.
+targets:
+  claude:
+    model: sonnet
+    maxTurns: 8
+    disallowedTools:
+      - Bash
+      - Edit
+  copilot:
+    tools:
+      - Read
+      - Grep

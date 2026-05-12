@@ -1,0 +1,15 @@
+version: 1
+
+targets:
+  - claude
+  - copilot
+
+imports:
+  - ./instructions/global.yml
+  - ./instructions/src-conventions.yml
+  - ./instructions/testing-conventions.yml
+  - ./agents/renderer-dev.yml
+  - ./agents/node-author.yml
+  - ./skills/quality-check.yml
+  - ./skills/regen.yml
+  - ./skills/scaffold-node.yml

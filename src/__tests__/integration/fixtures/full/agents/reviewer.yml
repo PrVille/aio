@@ -1,0 +1,22 @@
+kind: agent
+id: code-reviewer
+name: Code Reviewer
+description: Reviews code quality.
+content: Review the code carefully.
+targets:
+  claude:
+    model: sonnet
+    maxTurns: 10
+    allowedTools:
+      - Read
+      - Grep
+    disallowedTools:
+      - Bash
+    skills:
+      - security-review
+  copilot:
+    model: gpt-4o
+    tools:
+      - Read
+      - Grep
+    target: github-copilot

@@ -1,0 +1,19 @@
+kind: skill
+id: code-search
+description: Searches the codebase for symbols, patterns, or file paths.
+content: |
+  1. Use Grep to search for text or symbol names.
+  2. Use Glob to find files matching a pattern.
+  3. Use Read to inspect file contents once located.
+  4. Report results with file paths and line numbers.
+targets:
+  claude:
+    allowedTools:
+      - Grep
+      - Glob
+      - Read
+  copilot:
+    allowedTools:
+      - Grep
+      - Glob
+      - Read

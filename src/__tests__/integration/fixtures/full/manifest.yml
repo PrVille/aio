@@ -1,0 +1,11 @@
+version: 1
+targets:
+  - claude
+  - copilot
+imports:
+  - ./instructions/global.yml
+  - ./instructions/ts-rules.yml
+  - ./agents/reviewer.yml
+  - ./agents/planner.yml
+  - ./skills/git-commit.yml
+  - ./skills/search.yml

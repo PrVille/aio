@@ -1,0 +1,238 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`agents-and-skills fixture > claude output 1`] = `
+{
+  ".claude/agents/code-reviewer.md": "---
+name: code-reviewer
+description: Reviews pull requests for correctness and style.
+disallowedTools:
+  - Bash
+  - Edit
+model: sonnet
+maxTurns: 8
+---
+
+You are a thorough code reviewer. For each file changed:
+- Check for logic errors and edge cases.
+- Flag security issues.
+- Note any missing tests.
+",
+  ".claude/agents/task-planner.md": "---
+name: task-planner
+description: Breaks down a goal into concrete, ordered implementation steps.
+---
+
+Given a goal, produce a numbered list of implementation steps.
+Each step must be specific enough to act on without further clarification.
+",
+  ".claude/skills/code-search/SKILL.md": "---
+name: code-search
+description: Searches the codebase for symbols, patterns, or file paths.
+allowed-tools:
+  - Grep
+  - Glob
+  - Read
+---
+
+1. Use Grep to search for text or symbol names.
+2. Use Glob to find files matching a pattern.
+3. Use Read to inspect file contents once located.
+4. Report results with file paths and line numbers.
+",
+  ".claude/skills/git-commit/SKILL.md": "---
+name: git-commit
+description: Generates a semantic git commit message from the staged diff.
+allowed-tools:
+  - Bash
+---
+
+1. Read the staged diff.
+2. Identify the primary intent of the change.
+3. Write a subject line under 50 characters using conventional commit format.
+4. Add a body paragraph when the change is non-trivial.
+",
+}
+`;
+
+exports[`agents-and-skills fixture > copilot output 1`] = `
+{
+  ".github/agents/code-reviewer.agent.md": "---
+name: code-reviewer
+description: Reviews pull requests for correctness and style.
+tools:
+  - Read
+  - Grep
+---
+
+You are a thorough code reviewer. For each file changed:
+- Check for logic errors and edge cases.
+- Flag security issues.
+- Note any missing tests.
+",
+  ".github/agents/task-planner.agent.md": "---
+name: task-planner
+description: Breaks down a goal into concrete, ordered implementation steps.
+---
+
+Given a goal, produce a numbered list of implementation steps.
+Each step must be specific enough to act on without further clarification.
+",
+  ".github/skills/code-search/SKILL.md": "---
+name: code-search
+description: Searches the codebase for symbols, patterns, or file paths.
+allowed-tools:
+  - Grep
+  - Glob
+  - Read
+---
+
+1. Use Grep to search for text or symbol names.
+2. Use Glob to find files matching a pattern.
+3. Use Read to inspect file contents once located.
+4. Report results with file paths and line numbers.
+",
+  ".github/skills/git-commit/SKILL.md": "---
+name: git-commit
+description: Generates a semantic git commit message from the staged diff.
+license: MIT
+allowed-tools:
+  - Bash
+---
+
+1. Read the staged diff.
+2. Identify the primary intent of the change.
+3. Write a subject line under 50 characters using conventional commit format.
+4. Add a body paragraph when the change is non-trivial.
+",
+}
+`;
+
+exports[`full fixture > claude output 1`] = `
+{
+  ".claude/CLAUDE.md": "Keep functions small.",
+  ".claude/agents/code-reviewer.md": "---
+name: Code Reviewer
+description: Reviews code quality.
+tools:
+  - Read
+  - Grep
+disallowedTools:
+  - Bash
+model: sonnet
+maxTurns: 10
+skills:
+  - security-review
+---
+
+Review the code carefully.
+",
+  ".claude/agents/task-planner.md": "---
+name: task-planner
+description: Breaks down complex tasks into actionable steps.
+---
+
+You are a task planning agent. Given a goal, produce a numbered list of
+concrete steps needed to achieve it. Be specific and avoid vague actions.
+",
+  ".claude/rules/ts-rules.md": "---
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+model: sonnet
+allowed-tools:
+  - Read
+  - Grep
+hooks:
+  - ./check-types.sh
+---
+
+Use strict TypeScript.
+",
+  ".claude/skills/code-search/SKILL.md": "---
+name: code-search
+description: Searches the codebase for relevant symbols and patterns.
+allowed-tools:
+  - Grep
+  - Glob
+---
+
+When asked to search the codebase:
+1. Use Grep for symbol or text searches.
+2. Use Glob for finding files by pattern.
+3. Report file paths and line numbers with each result.
+",
+  ".claude/skills/git-commit/SKILL.md": "---
+name: git-commit
+description: Creates commit messages.
+when_to_use: Use when committing changes to version control.
+allowed-tools:
+  - Bash
+---
+
+Write semantic commit messages.
+",
+}
+`;
+
+exports[`full fixture > copilot output 1`] = `
+{
+  ".github/agents/code-reviewer.agent.md": "---
+name: Code Reviewer
+description: Reviews code quality.
+tools:
+  - Read
+  - Grep
+model: gpt-4o
+target: github-copilot
+---
+
+Review the code carefully.
+",
+  ".github/agents/task-planner.agent.md": "---
+name: task-planner
+description: Breaks down complex tasks into actionable steps.
+---
+
+You are a task planning agent. Given a goal, produce a numbered list of
+concrete steps needed to achieve it. Be specific and avoid vague actions.
+",
+  ".github/copilot-instructions.md": "Keep functions small.",
+  ".github/instructions/ts-rules.instructions.md": "---
+applyTo: "**/*.ts, **/*.tsx"
+name: ts-rules
+excludeAgent: code-review
+---
+
+Use strict TypeScript.
+",
+  ".github/skills/code-search/SKILL.md": "---
+name: code-search
+description: Searches the codebase for relevant symbols and patterns.
+allowed-tools:
+  - Grep
+  - Glob
+---
+
+When asked to search the codebase:
+1. Use Grep for symbol or text searches.
+2. Use Glob for finding files by pattern.
+3. Report file paths and line numbers with each result.
+",
+  ".github/skills/git-commit/SKILL.md": "---
+name: git-commit
+description: Creates commit messages.
+license: MIT
+allowed-tools:
+  - Bash
+---
+
+Write semantic commit messages.
+",
+}
+`;
+
+exports[`minimal fixture > claude output 1`] = `
+{
+  ".claude/CLAUDE.md": "Keep functions small and focused.",
+}
+`;

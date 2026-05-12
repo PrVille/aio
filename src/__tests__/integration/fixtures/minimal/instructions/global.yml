@@ -1,0 +1,4 @@
+kind: instruction
+id: global-rules
+scope: global
+content: Keep functions small and focused.

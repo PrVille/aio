@@ -1,0 +1,16 @@
+kind: skill
+id: git-commit
+description: Generates a semantic git commit message from the staged diff.
+content: |
+  1. Read the staged diff.
+  2. Identify the primary intent of the change.
+  3. Write a subject line under 50 characters using conventional commit format.
+  4. Add a body paragraph when the change is non-trivial.
+targets:
+  claude:
+    allowedTools:
+      - Bash
+  copilot:
+    license: MIT
+    allowedTools:
+      - Bash

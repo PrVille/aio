@@ -1,0 +1,55 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderCopilot snapshots > agent with all copilot overrides 1`] = `
+"---
+name: Planning Agent
+description: Plans tasks.
+tools:
+  - Read
+  - Grep
+model: gpt-4o
+target: vscode
+mcp-servers:
+  my-mcp:
+    type: local
+    command: serve
+handoffs:
+  - label: Implement
+    agent: implementer
+    send: false
+---
+
+Plan this.
+"
+`;
+
+exports[`renderCopilot snapshots > global instruction 1`] = `
+"- Be helpful.
+- Be concise."
+`;
+
+exports[`renderCopilot snapshots > path instruction with all copilot overrides 1`] = `
+"---
+applyTo: "**/*.py, **/*.pyi"
+name: Python Rules
+description: Coding conventions for Python files
+excludeAgent: code-review
+---
+
+Follow PEP 8.
+"
+`;
+
+exports[`renderCopilot snapshots > skill with all copilot overrides 1`] = `
+"---
+name: git-commit
+description: Commit guidelines
+license: MIT
+allowed-tools:
+  - Bash
+  - Read
+---
+
+Commit well.
+"
+`;

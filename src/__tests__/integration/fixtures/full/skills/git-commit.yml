@@ -1,0 +1,13 @@
+kind: skill
+id: git-commit
+description: Creates commit messages.
+content: Write semantic commit messages.
+targets:
+  claude:
+    whenToUse: Use when committing changes to version control.
+    allowedTools:
+      - Bash
+  copilot:
+    license: MIT
+    allowedTools:
+      - Bash

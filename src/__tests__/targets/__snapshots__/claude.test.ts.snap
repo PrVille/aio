@@ -1,0 +1,79 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderClaude snapshots > agent with all claude overrides 1`] = `
+"---
+name: Code Reviewer
+description: Reviews code thoroughly.
+tools:
+  - Read
+  - Grep
+disallowedTools:
+  - Bash
+model: opus
+maxTurns: 3
+skills:
+  - security-review
+hooks:
+  PostToolUse:
+    - type: command
+      command: ./scripts/report.sh
+handoffs:
+  - label: Fix it
+    agent: fixer
+    send: false
+---
+
+Review this code.
+"
+`;
+
+exports[`renderClaude snapshots > global instruction 1`] = `
+"- Be helpful.
+- Be concise."
+`;
+
+exports[`renderClaude snapshots > path instruction with all claude overrides 1`] = `
+"---
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+model: opus
+allowed-tools:
+  - Bash
+  - Read
+hooks:
+  - ./audit.sh
+---
+
+Use strict types.
+"
+`;
+
+exports[`renderClaude snapshots > skill with all claude overrides 1`] = `
+"---
+name: release
+description: Release steps
+version: 1.2.0
+when_to_use: Use when preparing a release.
+argument-hint: env version
+arguments:
+  - env
+  - version
+disable-model-invocation: true
+user-invocable: false
+model: opus
+effort: high
+context: fork
+agent: Explore
+hooks:
+  - audit-release
+paths:
+  - "**/release/**"
+allowed-tools:
+  - Bash
+shell: bash
+---
+
+Ship it.
+"
+`;

@@ -1,0 +1,9 @@
+version: 1
+targets:
+  - claude
+  - copilot
+imports:
+  - ./agents/reviewer.yml
+  - ./agents/planner.yml
+  - ./skills/git-commit.yml
+  - ./skills/search.yml
