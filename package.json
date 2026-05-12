@@ -1,5 +1,5 @@
 {
-  "name": "aio",
+  "name": "@prville/aio",
   "version": "0.1.0",
   "description": "Generate Claude and Copilot AI configs from a single canonical YAML source.",
   "repository": {
